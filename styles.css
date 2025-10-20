@@ -1,0 +1,454 @@
+:root {
+  --dark-pink: #c2185b; /* A rich, deep pink for headers, backgrounds */
+  --hot-pink: #ff4081; /* A vibrant, eye-catching hot pink for accents, buttons */
+  --light-pink: #f8bbd0; /* A soft, subtle pink for light backgrounds */
+  --white: #ffffff;
+  --text-dark: #212121; /* Dark grey for main body text */
+  --text-light: #f5f5f5; /* Light grey for text on dark backgrounds */
+  --accent-shadow: rgba(0, 0, 0, 0.15); /* For subtle shadows */
+
+  /* Fonts */
+  --header-font: "Dancing Script", cursive;
+  --body-font: "Poppins", sans-serif;
+}
+
+/* ------------------ BASE STYLES ------------------ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--body-font);
+  background-color: var(--light-pink);
+  color: var(--text-dark);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: var(--hot-pink);
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--dark-pink);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--header-font);
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--dark-pink);
+}
+
+h1 {
+  font-size: 2.8em;
+}
+h2 {
+  font-size: 2.2em;
+}
+h3 {
+  font-size: 1.8em;
+}
+h4 {
+  font-size: 1.4em;
+}
+
+/* ------------------ HEADER & NAVIGATION ------------------ */
+header {
+  background-color: var(--dark-pink);
+  color: var(--white);
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px var(--accent-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 2em;
+  margin: 0;
+  color: var(--white); /* Logo should be white on dark pink background */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--white);
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+  background-color: var(--hot-pink);
+  color: var(--white);
+}
+
+/* Mobile Menu Toggle (Hidden by default) */
+#mobile-menu-toggle {
+  display: none;
+  font-size: 2em;
+  cursor: pointer;
+  color: var(--white);
+}
+
+/* ------------------ MAIN CONTENT & SECTIONS ------------------ */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+section {
+  background-color: var(--white);
+  padding: 50px 5%;
+  margin-bottom: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px var(--accent-shadow);
+}
+
+/* Hero Section */
+.hero {
+  background-color: var(--light-pink);
+  border: 3px dashed var(--hot-pink);
+  padding: 100px 5%;
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 3.2em;
+  color: var(--dark-pink);
+  margin-bottom: 25px;
+}
+
+.hero p {
+  font-size: 1.1em;
+  max-width: 800px;
+  margin: 0 auto 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap; /* Allow buttons to wrap on small screens */
+}
+
+/* Call-to-Action Buttons */
+.cta-button,
+#order-form button {
+  background-color: var(--hot-pink);
+  color: var(--white);
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.1em;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  min-width: 180px; /* Ensure buttons have a minimum width */
+}
+
+.cta-button:hover,
+#order-form button:hover {
+  background-color: var(--dark-pink);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Menu Sections */
+.menu-section h3 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  color: var(--dark-pink);
+}
+
+.menu-intro {
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 40px;
+  font-size: 1.1em;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(280px, 1fr)
+  ); /* Responsive grid */
+  gap: 30px;
+}
+
+.menu-item {
+  background-color: var(--light-pink); /* Light pink background for items */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 2px solid transparent; /* Default transparent border */
+}
+
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border-color: var(--hot-pink); /* Hot pink border on hover */
+}
+
+.menu-item h4 {
+  color: var(--dark-pink);
+  font-size: 1.6em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.menu-item p {
+  font-size: 0.95em;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+}
+
+.menu-item .price {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--hot-pink);
+  margin-top: auto; /* Pushes price to bottom if content varies */
+}
+
+/* Address Section */
+.location-details {
+  text-align: center;
+}
+.address-text {
+  background-color: var(--light-pink);
+  padding: 25px;
+  border-left: 6px solid var(--hot-pink);
+  display: inline-block; /* To contain the background to its content */
+  text-align: left;
+  margin-top: 20px;
+  border-radius: 8px;
+  line-height: 1.8;
+  color: var(--text-dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.map-link {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: var(--dark-pink);
+}
+.map-link:hover {
+  text-decoration: underline;
+}
+.working-hours {
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--dark-pink);
+}
+
+/* Contact/Order Form */
+#contact .contact-info {
+  text-align: center;
+  font-size: 1.1em;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+#contact .contact-info a {
+  color: var(--dark-pink);
+}
+
+#order-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin: 30px auto 0;
+  gap: 15px;
+}
+
+#order-form label {
+  font-weight: 600;
+  color: var(--dark-pink);
+  margin-top: 10px;
+}
+
+#order-form input,
+#order-form textarea {
+  padding: 12px;
+  border: 1px solid var(--light-pink);
+  border-radius: 8px;
+  font-family: var(--body-font);
+  font-size: 1em;
+  width: 100%;
+  background-color: var(--white);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#order-form input:focus,
+#order-form textarea:focus {
+  border-color: var(--hot-pink);
+  box-shadow: 0 0 0 3px rgba(255, 64, 129, 0.2); /* Hot pink glow */
+  outline: none;
+}
+
+#order-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ------------------ FOOTER ------------------ */
+footer {
+  text-align: center;
+  padding: 25px;
+  background-color: var(--dark-pink);
+  color: var(--text-light);
+  margin-top: 40px;
+  box-shadow: 0 -4px 15px var(--accent-shadow);
+}
+
+/* ------------------ RESPONSIVE DESIGN (Media Queries) ------------------ */
+
+/* For Tablets and smaller desktops */
+@media (max-width: 992px) {
+  .logo {
+    font-size: 1.6em;
+  }
+  nav ul {
+    gap: 15px;
+  }
+  .hero h2 {
+    font-size: 2.5em;
+  }
+  .cta-button {
+    padding: 12px 25px;
+    font-size: 1em;
+  }
+  h3 {
+    font-size: 2em;
+  }
+  .menu-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+}
+
+/* For Mobile Phones */
+@media (max-width: 768px) {
+  header {
+    flex-wrap: wrap; /* Allow items to wrap */
+    padding: 15px 4%;
+    justify-content: space-between;
+  }
+  .logo {
+    flex-grow: 1; /* Allow logo to take space */
+    text-align: left;
+    font-size: 1.8em;
+  }
+
+  nav {
+    display: none; /* Hide default nav */
+    width: 100%;
+    order: 3; /* Push nav below logo and toggle */
+    background-color: var(--dark-pink);
+    box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.1);
+  }
+
+  nav.active {
+    /* Show nav when active class is present */
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 0;
+  }
+
+  nav ul li {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  nav ul li:first-child {
+    border-top: none;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 12px 20px;
+    border-radius: 0;
+    text-align: center;
+  }
+  nav ul li a:hover {
+    background-color: var(--hot-pink);
+  }
+
+  #mobile-menu-toggle {
+    display: block; /* Show hamburger icon */
+    order: 2; /* Position next to logo */
+  }
+
+  .hero {
+    padding: 60px 4%;
+  }
+  .hero h2 {
+    font-size: 2em;
+    line-height: 1.3;
+  }
+  .hero p {
+    font-size: 1em;
+  }
+  .hero-buttons {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 15px;
+  }
+
+  section {
+    padding: 40px 4%;
+  }
+  h3 {
+    font-size: 1.8em;
+  }
+  .menu-grid {
+    grid-template-columns: 1fr; /* Single column layout for menu items */
+    gap: 15px;
+  }
+  .menu-item {
+    padding: 20px;
+  }
+
+  .address-text {
+    padding: 15px;
+    font-size: 0.95em;
+  }
+  #order-form {
+    gap: 10px;
+  }
+  #order-form label {
+    font-size: 0.9em;
+  }
+  #order-form input,
+  #order-form textarea {
+    font-size: 0.9em;
+    padding: 10px;
+  }
+  .cta-button,
+  #order-form button {
+    padding: 10px 20px;
+    font-size: 1em;
+  }
+}
